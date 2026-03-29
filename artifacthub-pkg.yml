@@ -1,0 +1,12 @@
+# https://github.com/artifacthub/hub/blob/master/docs/metadata/artifacthub-pkg.yml
+version: v1.0.0
+name: dockerviteplus
+alternativeName: docker-viteplus
+displayName: docker-viteplus
+createdAt: 12/1/26
+description: a docker image for vite+
+license: MIT
+homeURL: https://github.com/givensuman/docker-viteplus
+maintainers:
+  - name: Given Suman
+    email: givensuman@duck.com
