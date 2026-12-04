@@ -18,7 +18,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: givensuman/viteplus
+  IMAGE_NAME: ${{ github.repository }}
   # Only main and version tags are published
   # Scheduled and manual builds skip the cache, to pick up new upstream releases
   REFRESH: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
@@ -57,7 +57,6 @@ jobs:
       - name: Smoke test
         run: |
           docker run --rm smoke-test:local vp --version
-
 
       - name: Install cosign
         if: env.PUBLISH == 'true'
