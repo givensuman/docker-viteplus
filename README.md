@@ -1,25 +1,26 @@
-<div align="center">
-  <img src="./assets/logo.png" alt="project logo" width="200" />
-</div>
+![docker-viteplus logo](./assets/logo.png)
 
-# givensuman/docker-viteplus
+# docker-[viteplus](https://viteplus.dev)
 
-a docker image for vite+
+## Installation
 
-this is a clone of [somehow-digital/docker-viteplus](https://github.com/somehow-digital/docker-viteplus) using an Alpine base with room for tweaking
+```bash
+docker pull ghcr.io/givensuman/viteplus:latest
+```
 
-[vite+](https://viteplus.dev) describes itself as the unified toolchain for the web, providing a complete development environment with Vite, package management, testing, and more, with low-level components built in Rust outperforming pretty much everything else
+The image is published for `linux/amd64` and `linux/arm64`, tagged `latest` and with the short commit SHA (`sha-…`).
 
 ## Usage
 
-### Docker
+Vite+ describes itself as the unified toolchain for the web: a development environment with Vite, package management, testing, and more, with low-level components written in Rust.
 
-You can use this image in your `docker-compose.yml`:
+Add a service to `compose.yaml`. The default command, `vp`, exits right away, so give the service a command that keeps running:
 
 ```yaml
 services:
   viteplus:
-    image: givensuman/viteplus:latest
+    image: ghcr.io/givensuman/viteplus:latest
+    command: ["sleep", "infinity"]
     ports:
       - "3000:3000"
     volumes:
@@ -27,11 +28,7 @@ services:
     working_dir: /app
 ```
 
-### Commands
-
-Run any `vp` command using `docker exec` or within your compose service:
-
-**Examples:**
+Start it with `docker compose up -d`, then run `vp` commands in it:
 
 ```bash
 docker compose exec viteplus vp install # Install dependencies
@@ -42,9 +39,9 @@ docker compose exec viteplus vp lint    # Lint code
 docker compose exec viteplus vp format  # Format code
 ```
 
-### Configuration
+## Configuration
 
-Add this to your `vite.config.js` to ensure the dev server is accessible from outside the container:
+To reach the dev server from outside the container, add this to `vite.config.js`:
 
 ```javascript
 // vite.config.js
@@ -57,6 +54,16 @@ export default {
 }
 ```
 
-### License
+To build an image with a particular Vite+ release, pass `--build-arg VP_VERSION=x.y.z`.
+
+## Requirements
+
+Requires [Docker](https://www.docker.com/) or [Podman](https://podman.io/).
+
+## Acknowledgement
+
+This was a clone of [somehow-digital/docker-viteplus](https://github.com/somehow-digital/docker-viteplus) on an Alpine base, with room for tweaking.
+
+## License
 
 [MIT](./LICENSE)

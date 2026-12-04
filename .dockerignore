@@ -3,7 +3,8 @@
 .github
 .editorconfig
 README.md
-node_modules
+assets
+.direnv
 .env
 .DS_Store
 *.log
